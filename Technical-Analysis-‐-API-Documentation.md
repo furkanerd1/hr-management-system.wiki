@@ -32,7 +32,7 @@ This section documents the REST API endpoints for the HR Management System proje
 |--------|-----------------------|-----------------------|------------------------|--------------------------------|
 | GET    | /api/departments      | List all departments  | HR, MANAGER            | -                              |
 | POST   | /api/departments      | Create department     | HR                     | `{ "name": "IT", "description": "..." }` |
-| PUT    | /api/departments/{id} | Update department     | HR                     | `{ "description": "..." }`     |
+| PUT    | /api/departments/{id} | Update department     | HR                     | `{ "name": "IT","description": "..." }`     |
 | DELETE | /api/departments/{id} | Delete department     | HR                     | -                              |
 
 ---
