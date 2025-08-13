@@ -8,7 +8,7 @@ This section documents the REST API endpoints for the HR Management System proje
 |--------|---------|-------------|-------|--------------------|
 | POST | /api/auth/login | User login | All | `{ "email": "user@example.com", "password": "123" }` |
 | POST | /api/auth/logout | User logout | Authenticated | - |
-| POST | /api/auth/register | Register new employee | HR Manager | `{ "firstName": "...", "lastName": "...", "email": "...", "password": "...", "role": "EMPLOYEE" }` |
+| POST | /api/auth/register | Register new employee | HR | `{ "firstName": "...", "lastName": "...", "email": "...", "password": "...", "role": "EMPLOYEE" }` |
 
 ---
 
@@ -28,9 +28,9 @@ This section documents the REST API endpoints for the HR Management System proje
 |--------|---------|-------------|-------|--------------------|
 | GET | /api/departments | List all departments | All Roles | - |
  GET    | /api/departments/{id} | Get department by ID | All Roles | - |
-| POST | /api/departments | Create department | HR Manager | `{ "name": "IT", "description": "..." }` |
-| PUT | /api/departments/{id} | Update department | HR Manager | `{ "name": "IT", "description": "..." }` |
-| DELETE | /api/departments/{id} | Delete department | HR Manager | - |
+| POST | /api/departments | Create department | HR | `{ "name": "IT", "description": "..." }` |
+| PUT | /api/departments/{id} | Update department | HR | `{ "name": "IT", "description": "..." }` |
+| DELETE | /api/departments/{id} | Delete department | HR | - |
 
 ---
 
@@ -38,9 +38,9 @@ This section documents the REST API endpoints for the HR Management System proje
 | Method | Endpoint | Description | Roles | Request Body Example |
 |--------|---------|-------------|-------|--------------------|
 | GET | /api/positions | List all positions | All Roles | - |
-| POST | /api/positions | Create position | HR Manager | `{ "title": "Software Engineer", "description": "..." }` |
-| PUT | /api/positions/{id} | Update position | HR Manager | `{ "title": "Senior Engineer", "description": "..." }` |
-| DELETE | /api/positions/{id} | Delete position | HR Manager | - |
+| POST | /api/positions | Create position | HR | `{ "title": "Software Engineer", "description": "..." }` |
+| PUT | /api/positions/{id} | Update position | HR | `{ "title": "Senior Engineer", "description": "..." }` |
+| DELETE | /api/positions/{id} | Delete position | HR | - |
 
 ---
 
