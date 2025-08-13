@@ -27,6 +27,7 @@ This section documents the REST API endpoints for the HR Management System proje
 | Method | Endpoint | Description | Roles | Request Body Example |
 |--------|---------|-------------|-------|--------------------|
 | GET | /api/departments | List all departments | All Roles | - |
+ GET    | /api/departments/{id} | Get department by ID | All Roles | - |
 | POST | /api/departments | Create department | HR Manager | `{ "name": "IT", "description": "..." }` |
 | PUT | /api/departments/{id} | Update department | HR Manager | `{ "name": "IT", "description": "..." }` |
 | DELETE | /api/departments/{id} | Delete department | HR Manager | - |
