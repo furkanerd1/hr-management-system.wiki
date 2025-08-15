@@ -57,7 +57,7 @@ This section documents the REST API endpoints for the HR Management System proje
 |--------|---------|-------------|-------|--------------------|
 | GET | /api/leaves | List leave requests | HR, MANAGER | - |
 | POST | /api/leaves | Create leave request | Employee | `{ "leaveType": "VACATION", "startDate": "2025-08-20", "endDate": "2025-08-25", "reason": "Vacation" }` |
-| PUT | /api/leaves/{id} | Approve or reject leave | HR, MANAGER | `{ "status": "APPROVED" }` |
+| PATCH | /api/leaves/{id}/approve | Approve or reject leave | HR, MANAGER | `{ "status": "APPROVED" }` |
 
 ---
 
