@@ -1,92 +1,140 @@
-## Overview
-This section documents the REST API endpoints for the HR Management System project. Each endpoint includes the HTTP method, URL path, a brief description, the roles authorized to access it, and example request bodies where applicable.
+# HR Management API Documentation
 
----
+## 1. Authentication Management
 
-## 1. Authentication
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| POST | /api/auth/login | User login | All | `{ "email": "user@example.com", "password": "123" }` |
-| POST | /api/auth/logout | User logout | Authenticated | - |
-| POST | /api/auth/register | Register new employee | HR | `{ "firstName": "...", "lastName": "...", "email": "...", "password": "...", "role": "EMPLOYEE" }` |
+|--------|----------|-------------|-------|-----------------------|
+| POST   | `/api/v1/auth/login` | Login an existing user | Public | `{ "email": "user@example.com", "password": "password123" }` |
+| POST   | `/api/v1/auth/register` | Register a new HR user | HR | `{ "firstName": "John", "lastName": "Doe", "email": "john@example.com", "role": "HR", ... }` |
+| POST   | `/api/v1/auth/logout` | Logout the current user | All authenticated users | - |
+| POST   | `/api/v1/auth/change-password` | Change user's password | All authenticated users | `{ "email": "user@example.com", "oldPassword": "old123", "newPassword": "new456" }` |
 
 ---
 
 ## 2. Employee Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/employees | List all employees | HR, MANAGER | - |
-| GET | /api/employees/{id} | Get single employee | HR, MANAGER, Employee (self) | - |
-| POST | /api/employees | Create employee | HR | `{ "firstName": "...", "lastName": "...", "email": "...", "departmentId": "...", ... }` |
-| PUT | /api/employees/{id} | Update employee | HR, MANAGER (self) | `{ "phoneNumber": "...", "address": "..." }` |
-| DELETE | /api/employees/{id} | Delete employee | HR | - |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/employees` | Get all employees with pagination | HR, MANAGER | - |
+| GET    | `/api/v1/employees/{id}` | Get single employee by ID | HR, MANAGER | - |
+| PUT    | `/api/v1/employees/{id}` | Update employee's profile | HR, MANAGER (self) | `{ "firstName": "John", "lastName": "Doe", "phone": "+1234567890", ... }` |
+| GET    | `/api/v1/employees/me` | Get current user's profile | All authenticated users | - |
+| GET    | `/api/v1/employees/{id}/salaries` | Get employee salary history | HR, MANAGER | - |
+| GET    | `/api/v1/employees/{id}/performance-history` | Get performance history | HR, MANAGER | - |
+| GET    | `/api/v1/employees/{id}/leave-balance` | Get employee leave balance | HR, MANAGER, Employee (self) | - |
+| GET    | `/api/v1/employees/{id}/attendance-history` | Get attendance history | HR, MANAGER | - |
+| GET    | `/api/v1/employees/my-leave-balance` | Get my leave balance | All employees | - |
 
 ---
 
 ## 3. Department Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/departments | List all departments | All Roles | - |
- GET    | /api/departments/{id} | Get department by ID | All Roles | - |
-| POST | /api/departments | Create department | HR | `{ "name": "IT", "description": "..." }` |
-| PUT | /api/departments/{id} | Update department | HR | `{ "name": "IT", "description": "..." }` |
-| DELETE | /api/departments/{id} | Delete department | HR | - |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/departments` | Get all departments | All employees | - |
+| GET    | `/api/v1/departments/{id}` | Get department by ID | All employees | - |
+| POST   | `/api/v1/departments` | Create new department | HR | `{ "name": "Engineering", "description": "Tech department" }` |
+| PUT    | `/api/v1/departments/{id}` | Update department | HR | `{ "name": "Updated Dept", "description": "Updated desc" }` |
+| DELETE | `/api/v1/departments/{id}` | Delete department | HR | - |
+| GET    | `/api/v1/departments/{id}/employees` | Get employees by department | HR, MANAGER | - |
 
 ---
 
 ## 4. Position Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/positions | List all positions | All Roles | - |
-| POST | /api/positions | Create position | HR | `{ "title": "Software Engineer", "description": "..." }` |
-| PUT | /api/positions/{id} | Update position | HR | `{ "title": "Senior Engineer", "description": "..." }` |
-| DELETE | /api/positions/{id} | Delete position | HR | - |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/positions` | Get all positions | All employees | - |
+| GET    | `/api/v1/positions/{id}` | Get position by ID | All employees | - |
+| POST   | `/api/v1/positions` | Create new position | HR | `{ "title": "Developer", "description": "Software development" }` |
+| PUT    | `/api/v1/positions/{id}` | Update position | HR | `{ "title": "Senior Developer", "description": "Updated" }` |
+| DELETE | `/api/v1/positions/{id}` | Delete position | HR | - |
 
 ---
 
-## 5. Attendance Tracking
+## 5. Salary Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/attendances | List attendance records | Employee, Manager, HR | - |
-| POST | /api/attendances | Create attendance record | Employee | `{ "date": "2025-08-11", "checkInTime": "09:00", "checkOutTime": "18:00" }` |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/salaries` | Get all salaries | HR | - |
+| POST   | `/api/v1/salaries` | Create new salary | HR | `{ "employeeId": "uuid", "salary": 5000, "bonus": 500, "effectiveDate": "2024-01-01" }` |
+| GET    | `/api/v1/salaries/{id}` | Get salary by ID | HR | - |
+| DELETE | `/api/v1/salaries/{id}` | Delete salary | HR | - |
+| GET    | `/api/v1/salaries/my-history` | Get my salary history | All employees | - |
 
 ---
 
-## 6. Leave Management
+## 6. Performance Review Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/leaves | List leave requests | HR, MANAGER | - |
-| POST | /api/leaves | Create leave request | Employee | `{ "leaveType": "VACATION", "startDate": "2025-08-20", "endDate": "2025-08-25", "reason": "Vacation" }` |
-| PATCH | /api/leaves/{id}/approve | Approve or reject leave | HR, MANAGER | `{ "status": "APPROVED" }` |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/performance-reviews` | Get all performance reviews | HR, MANAGER | - |
+| POST   | `/api/v1/performance-reviews` | Create performance review | HR, MANAGER | `{ "employeeId": "uuid", "rating": 4, "comments": "Good work", "reviewDate": "2024-01-01" }` |
+| GET    | `/api/v1/performance-reviews/{id}` | Get review by ID | HR, MANAGER | - |
+| PATCH  | `/api/v1/performance-reviews/{id}` | Update review | HR, MANAGER | `{ "rating": 5, "comments": "Excellent work", "reviewDate": "2024-01-01" }` |
+| DELETE | `/api/v1/performance-reviews/{id}` | Delete review | HR, MANAGER | - |
+| GET    | `/api/v1/performance-reviews/my-reviews` | Get my performance reviews | All employees | - |
 
 ---
 
-## 7. Salary Management
+## 7. Leave Request Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/salaries | List salaries | HR | - |
-| POST | /api/salaries | Create salary record | HR | `{ "employeeId": "...", "baseSalary": 5000, "bonus": 500 }` |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/leaves` | Get all leave requests | HR, MANAGER | - |
+| POST   | `/api/v1/leaves` | Create leave request | All employees | `{ "leaveType": "VACATION", "startDate": "2024-01-01", "endDate": "2024-01-05", "reason": "Vacation" }` |
+| GET    | `/api/v1/leaves/{id}` | Get leave request by ID | HR, MANAGER | - |
+| PATCH  | `/api/v1/leaves/{id}` | Edit leave request | Requester (unapproved only) | `{ "startDate": "2024-01-02", "endDate": "2024-01-06", "reason": "Updated" }` |
+| DELETE | `/api/v1/leaves/{id}` | Cancel leave request | Requester (unapproved only) | - |
+| PATCH  | `/api/v1/leaves/{id}/approve` | Approve leave request | HR, MANAGER | - |
+| PATCH  | `/api/v1/leaves/{id}/reject` | Reject leave request | HR, MANAGER | - |
+| GET    | `/api/v1/leaves/my-requests` | Get my leave requests | All employees | - |
 
 ---
 
-## 8. Performance Reviews
+## 8. Attendance Management
+
 | Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/reviews | List performance reviews | HR, MANAGER | - |
-| POST | /api/reviews | Create performance review | MANAGER | `{ "employeeId": "...", "rating": 4, "comments": "Good job" }` |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/attendance` | List all attendances | HR, MANAGER | - |
+| POST   | `/api/v1/attendance/check-in` | Check-in for today | Employee (self) | - |
+| POST   | `/api/v1/attendance/check-out` | Check-out for today | Employee (self) | - |
+| POST   | `/api/v1/attendance/manual` | Create manual attendance | HR, MANAGER | `{ "employeeId": "uuid", "date": "2024-01-01", "checkInTime": "09:00", "checkOutTime": "17:00" }` |
+| GET    | `/api/v1/attendance/{id}` | Get attendance by ID | HR, MANAGER | - |
+| PATCH  | `/api/v1/attendance/{id}` | Update attendance | HR, MANAGER | `{ "checkInTime": "08:30", "checkOutTime": "17:30" }` |
+| DELETE | `/api/v1/attendance/{id}` | Delete attendance | HR, MANAGER | - |
+| GET    | `/api/v1/attendance/my-attendance` | Get my attendance records | All employees | - |
 
 ---
 
-## 9. Notifications
-| Method | Endpoint | Description | Roles | Request Body Example |
-|--------|---------|-------------|-------|--------------------|
-| GET | /api/notifications | List user notifications | All authenticated users | - |
-| PUT | /api/notifications/{id} | Mark notification as read | All authenticated users | `{ "isRead": true }` |
+## Authentication
+
+All endpoints (except login) require JWT authentication.  
+Include the token in the **Authorization header**:
+
 
 ---
 
-## Notes
-- Authorization is enforced based on role-based access control defined in Detailed Requirements.
-- Passwords must be stored securely (hashed and salted).
-- Automated emails should be sent on leave request creation, approval, and rejection.
-- Role-based dashboard notifications will be implemented.
+## Pagination Parameters
+
+Most list endpoints support pagination with the following query parameters:
+
+- `page` (default: 0)  
+- `size` (default: 10, max: 100)  
+- `sortBy` (varies by endpoint)  
+- `sortDirection` (asc/desc)  
+- `filterRequest` (JSON string with filtering criteria)
+
+---
+
+## Response Format
+
+All endpoints return responses in the following format:
+
+```json
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": {},
+  "timestamp": "2024-01-01T10:00:00Z"
+}
