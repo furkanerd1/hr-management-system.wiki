@@ -15,15 +15,11 @@
 
 | Method | Endpoint | Description | Roles | Request Body Example |
 |--------|----------|-------------|-------|-----------------------|
-| GET    | `/api/v1/employees` | Get all employees with pagination | HR, MANAGER | - |
+| GET    | `/api/v1/employees` | Get all employees with pagination and filtering | HR, MANAGER | - |
 | GET    | `/api/v1/employees/{id}` | Get single employee by ID | HR, MANAGER | - |
 | PUT    | `/api/v1/employees/{id}` | Update employee's profile | HR, MANAGER (self) | `{ "firstName": "John", "lastName": "Doe", "phone": "+1234567890", ... }` |
-| GET    | `/api/v1/employees/me` | Get current user's profile | All authenticated users | - |
-| GET    | `/api/v1/employees/{id}/salaries` | Get employee salary history | HR, MANAGER | - |
-| GET    | `/api/v1/employees/{id}/performance-history` | Get performance history | HR, MANAGER | - |
-| GET    | `/api/v1/employees/{id}/leave-balance` | Get employee leave balance | HR, MANAGER, Employee (self) | - |
-| GET    | `/api/v1/employees/{id}/attendance-history` | Get attendance history | HR, MANAGER | - |
-| GET    | `/api/v1/employees/my-leave-balance` | Get my leave balance | All employees | - |
+| GET    | `/api/v1/employees/me` | Get current authenticated user's profile | All authenticated users | - |
+| GET    | `/api/v1/employees/department/{id}` | Get all employees of a department | HR, MANAGER | - |
 
 ---
 
@@ -36,7 +32,6 @@
 | POST   | `/api/v1/departments` | Create new department | HR | `{ "name": "Engineering", "description": "Tech department" }` |
 | PUT    | `/api/v1/departments/{id}` | Update department | HR | `{ "name": "Updated Dept", "description": "Updated desc" }` |
 | DELETE | `/api/v1/departments/{id}` | Delete department | HR | - |
-| GET    | `/api/v1/departments/{id}/employees` | Get employees by department | HR, MANAGER | - |
 
 ---
 
@@ -60,7 +55,8 @@
 | POST   | `/api/v1/salaries` | Create new salary | HR | `{ "employeeId": "uuid", "salary": 5000, "bonus": 500, "effectiveDate": "2024-01-01" }` |
 | GET    | `/api/v1/salaries/{id}` | Get salary by ID | HR | - |
 | DELETE | `/api/v1/salaries/{id}` | Delete salary | HR | - |
-| GET    | `/api/v1/salaries/my-history` | Get my salary history | All employees | - |
+| GET    | `/api/v1/salaries/my-history` | Get authenticated user's salary history | All employees | - |
+| GET    | `/api/v1/salaries/employee/{id}` | Get employee's salary history by ID | HR, MANAGER | - |
 
 ---
 
@@ -73,7 +69,8 @@
 | GET    | `/api/v1/performance-reviews/{id}` | Get review by ID | HR, MANAGER | - |
 | PATCH  | `/api/v1/performance-reviews/{id}` | Update review | HR, MANAGER | `{ "rating": 5, "comments": "Excellent work", "reviewDate": "2024-01-01" }` |
 | DELETE | `/api/v1/performance-reviews/{id}` | Delete review | HR, MANAGER | - |
-| GET    | `/api/v1/performance-reviews/my-reviews` | Get my performance reviews | All employees | - |
+| GET    | `/api/v1/performance-reviews/my-reviews` | Get authenticated user's reviews | All employees | - |
+| GET    | `/api/v1/performance-reviews/employee/{id}` | Get performance history for a specific employee | HR, MANAGER | - |
 
 ---
 
@@ -88,7 +85,9 @@
 | DELETE | `/api/v1/leaves/{id}` | Cancel leave request | Requester (unapproved only) | - |
 | PATCH  | `/api/v1/leaves/{id}/approve` | Approve leave request | HR, MANAGER | - |
 | PATCH  | `/api/v1/leaves/{id}/reject` | Reject leave request | HR, MANAGER | - |
-| GET    | `/api/v1/leaves/my-requests` | Get my leave requests | All employees | - |
+| GET    | `/api/v1/leaves/my-requests` | Get authenticated user's leave requests | All employees | - |
+| GET    | `/api/v1/leaves/{employeeId}/balance` | Get leave balance for a specific employee | HR, MANAGER | - |
+| GET    | `/api/v1/leaves/my-balance` | Get authenticated user's leave balance | All employees | - |
 
 ---
 
@@ -96,21 +95,36 @@
 
 | Method | Endpoint | Description | Roles | Request Body Example |
 |--------|----------|-------------|-------|-----------------------|
-| GET    | `/api/v1/attendance` | List all attendances | HR, MANAGER | - |
+| GET    | `/api/v1/attendance` | List all attendance records | HR, MANAGER | - |
+| GET    | `/api/v1/attendance/{id}` | Get attendance by ID | HR, MANAGER | - |
 | POST   | `/api/v1/attendance/check-in` | Check-in for today | Employee (self) | - |
 | POST   | `/api/v1/attendance/check-out` | Check-out for today | Employee (self) | - |
 | POST   | `/api/v1/attendance/manual` | Create manual attendance | HR, MANAGER | `{ "employeeId": "uuid", "date": "2024-01-01", "checkInTime": "09:00", "checkOutTime": "17:00" }` |
-| GET    | `/api/v1/attendance/{id}` | Get attendance by ID | HR, MANAGER | - |
 | PATCH  | `/api/v1/attendance/{id}` | Update attendance | HR, MANAGER | `{ "checkInTime": "08:30", "checkOutTime": "17:30" }` |
 | DELETE | `/api/v1/attendance/{id}` | Delete attendance | HR, MANAGER | - |
-| GET    | `/api/v1/attendance/my-attendance` | Get my attendance records | All employees | - |
+| GET    | `/api/v1/attendance/my-attendance` | Get authenticated user's attendance records | All employees | - |
+| GET    | `/api/v1/attendance/employee/{id}` | Get attendance history for a specific employee | HR, MANAGER | - |
+
+---
+
+## 9. Announcements & Notifications
+
+| Method | Endpoint | Description | Roles | Request Body Example |
+|--------|----------|-------------|-------|-----------------------|
+| GET    | `/api/v1/announcements` | Get all announcements | All employees | - |
+| POST   | `/api/v1/announcements` | Create new announcement | HR | `{ "title": "Holiday Notice", "content": "Office closed", "type": "HOLIDAY" }` |
+| GET    | `/api/v1/notifications/my-notifications` | Get my notifications | All employees | - |
+| PATCH  | `/api/v1/notifications/{id}/read` | Mark notification as read | All employees | - |
+| PATCH  | `/api/v1/notifications/read-all` | Mark all notifications as read | All employees | - |
+| DELETE | `/api/v1/notifications/{id}` | Delete a notification | All employees | - |
 
 ---
 
 ## Authentication
 
 All endpoints (except login) require JWT authentication.  
-Include the token in the **Authorization header**:
+Include the token in the **Authorization header**:  
+
 
 
 ---
@@ -135,6 +149,21 @@ All endpoints return responses in the following format:
 {
   "success": true,
   "message": "Operation successful",
-  "data": {},
+  "data": { /* single item */ },
+  "timestamp": "2024-01-01T10:00:00Z"
+}
+
+{
+  "success": true,
+  "message": "Operation successful",
+  "data": {
+    "data": [ /* array of items */ ],
+    "total": 100,
+    "page": 0,
+    "size": 10,
+    "totalPages": 10,
+    "hasNext": true,
+    "hasPrevious": false
+  },
   "timestamp": "2024-01-01T10:00:00Z"
 }
